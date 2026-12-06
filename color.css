@@ -1,0 +1,21 @@
+/* color.css: button color tokens (palette tokens live in css/global.css) */
+:root{
+  /* Button 1: on light backgrounds */
+  --btn-light-bg:#1e5292;
+  --btn-light-text:var(--palette-ivory);
+  --btn-light-hover-bg:var(--color-primary-hover);
+  --btn-light-hover-text:var(--palette-ivory);
+
+  /* Button 2: secondary button on blue backgrounds (About Us only) */
+  --btn-blue-secondary-bg:var(--color-primary);
+  --btn-blue-secondary-text:var(--palette-navy);
+  --btn-blue-secondary-border:var(--color-primary);
+  --btn-blue-secondary-hover-bg:var(--color-primary-hover);
+  --btn-blue-secondary-hover-border:var(--color-primary-hover);
+
+  /* Button 3: outline button on blue backgrounds */
+  --btn-blue-outline-bg:transparent;
+  --btn-blue-outline-text:var(--palette-ivory);
+  --btn-blue-outline-border:rgba(255,255,255,.35);
+  --btn-blue-outline-hover-border:var(--palette-ivory);
+}

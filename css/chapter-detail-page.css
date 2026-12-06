@@ -98,3 +98,7 @@ dialog.chd-dialog::backdrop{background:color-mix(in srgb,var(--palette-navy) 55%
 .chd-dtoast{min-height:1.5em;margin-top:7.5px;font-size:var(--fs-sm);color:var(--color-link)}
 @media (max-width:480px){.chd-dbar .chd-btn{width:100%}}
 
+
+/* Button 1: Search and Preview chapter */
+#chd-toc-go,.chd-chap-act .chd-btn:not(.ghost){background:var(--btn-light-bg);color:var(--btn-light-text)}
+#chd-toc-go:hover,.chd-chap-act .chd-btn:not(.ghost):hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text)}

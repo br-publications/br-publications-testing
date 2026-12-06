@@ -164,3 +164,7 @@ body{min-height:100vh}
 .fm-modal-box .fm-wrap{width:100%}
 .fm-modal-box .fm-intro{margin-top:0;padding-right:36px}
 .fm-modal-loading{padding:48px 18px;text-align:center;color:var(--palette-navy-muted)}
+
+/* Button 1: primary form buttons (Next, Add co-author, Submit) */
+.fm-btn:not(.ghost):not(.danger):not(:disabled){background:var(--btn-light-bg);color:var(--btn-light-text);border-color:var(--btn-light-bg)}
+.fm-btn:not(.ghost):not(.danger):not(:disabled):hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text);border-color:var(--btn-light-hover-bg)}

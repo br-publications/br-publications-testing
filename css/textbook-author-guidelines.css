@@ -5,8 +5,8 @@ main.ag-page{max-width:none;padding:0;background:var(--palette-ivory);--color-bg
 .ag-head{margin-bottom:21px}
 .ag-head h2{font-size:var(--fs-h2);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:var(--ls-heading);margin-bottom:6px}
 .ag-head p{color:var(--color-text-muted)}
-.ag-btn{display:inline-block;padding:9px 18px;border:0;cursor:pointer;background:var(--color-primary);color:var(--color-text-on-primary);border-radius:6px;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-ui);transition:background .15s}
-.ag-btn:hover{background:var(--color-primary-hover)}
+.ag-btn{display:inline-block;padding:9px 18px;border:0;cursor:pointer;background:var(--btn-light-bg);color:var(--btn-light-text);border-radius:6px;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-ui);transition:background .15s}
+.ag-btn:hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text)}
 .ag-intro{margin-top:clamp(30px,4.5vw,54px);margin-bottom:27px}
 .ag-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:15px;font-size:var(--fs-sm);color:var(--color-text-muted)}
 .ag-crumbs a{color:var(--color-link);font-weight:var(--fw-semibold)}
@@ -55,5 +55,8 @@ main.ag-page{max-width:none;padding:0;background:var(--palette-ivory);--color-bg
 .ag-table tbody tr:last-child th,.ag-table tbody tr:last-child td{border-bottom:0}
 .ag-table ul li{padding:1.5px 0}
 .ag-cta{text-align:center;align-items:center}
+/* Button 2: CTA button on the blue panel */
+.ag-cta .ag-btn{background:var(--btn-blue-secondary-bg);color:var(--btn-blue-secondary-text);box-shadow:inset 0 0 0 1px var(--btn-blue-secondary-border)}
+.ag-cta .ag-btn:hover{background:var(--btn-blue-secondary-hover-bg);color:var(--btn-blue-secondary-text);box-shadow:inset 0 0 0 1px var(--btn-blue-secondary-hover-border)}
 .ag-cta .ag-panel{align-items:center;text-align:center}
 

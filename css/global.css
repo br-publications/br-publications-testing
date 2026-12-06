@@ -1,6 +1,7 @@
+@import url("../color.css");
 /* LAYER 1: PALETTE */
 :root{
-  --palette-ivory:#FFFFFF; --palette-warm:#EAEAEA; --palette-warm-border:#D6D0C4;
+  --palette-ivory:#FFFFFF; --palette-warm:#F5F6F7; --palette-warm-border:#D6D0C4;
   --palette-navy:#0A2540; --palette-navy-muted:#5B6B7F; --palette-coral:#EF8557;
   --palette-editorial:#226192; --palette-cyan:#A7EBF2; --palette-teal:#54ACBF;
   --palette-night-900:#011C40; --palette-night-700:#023859; --palette-night-500:#1D4468; --palette-night-muted:#A9B8C9;
@@ -40,3 +41,19 @@ body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var
 a{color:inherit;text-decoration:none}
 :where(ul,ol){padding-left:30px}
 :focus-visible{outline:1.5px solid var(--palette-cyan);outline-offset:2.25px;border-radius:4.5px}
+
+/* BUTTON VARIANTS (opt-in classes; existing buttons are not affected) */
+.btn-light-bg,.btn-blue-secondary,.btn-blue-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:7.5px;
+  border:1px solid transparent;cursor:pointer;text-decoration:none;
+  transition:background-color .15s,color .15s,border-color .15s;
+}
+/* Button 1: light background */
+.btn-light-bg{background:var(--btn-light-bg);color:var(--btn-light-text);border-color:var(--btn-light-bg)}
+.btn-light-bg:hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text);border-color:var(--btn-light-hover-bg)}
+/* Button 2: secondary on blue background */
+.btn-blue-secondary{background:var(--btn-blue-secondary-bg);color:var(--btn-blue-secondary-text);border-color:var(--btn-blue-secondary-border)}
+.btn-blue-secondary:hover{background:var(--btn-blue-secondary-hover-bg);border-color:var(--btn-blue-secondary-hover-border)}
+/* Button 3: outline on blue background */
+.btn-blue-outline{background:var(--btn-blue-outline-bg);color:var(--btn-blue-outline-text);border-color:var(--btn-blue-outline-border)}
+.btn-blue-outline:hover{border-color:var(--btn-blue-outline-hover-border)}

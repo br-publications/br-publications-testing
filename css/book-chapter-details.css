@@ -124,3 +124,7 @@ dialog.cd-dialog::backdrop{background:color-mix(in srgb,var(--palette-navy) 55%,
 .cd-pop a[href*="wa.me"]{color:#25D366;border-color:#25D366}
 .cd-pop a[href*="wa.me"]:hover{color:#1EBE5A;border-color:#1EBE5A}
 .cd-pop a[href*="wa.me"] svg{fill:currentColor;stroke:none}
+
+/* Button 1: Search and Preview chapter */
+#cd-toc-go,.cd-chap-act .cd-btn:not(.ghost){background:var(--btn-light-bg);color:var(--btn-light-text)}
+#cd-toc-go:hover,.cd-chap-act .cd-btn:not(.ghost):hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text)}

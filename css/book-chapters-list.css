@@ -31,8 +31,8 @@ main.cp-page{max-width:none;padding:0;background:var(--palette-ivory);--color-bg
 .cp-info h2{font-size:var(--fs-base);font-weight:var(--fw-semibold);line-height:var(--lh-heading)}
 .cp-info p{font-size:var(--fs-sm);line-height:1.5;color:var(--color-text-muted)}
 .cp-actions{padding:9px 15px 15px}
-.cp-btn{display:block;width:100%;padding:8.25px 15px;border:0;cursor:pointer;background:var(--color-primary);color:var(--color-text-on-primary);border-radius:6px;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-ui);text-align:center;transition:background .15s}
-.cp-btn:hover{background:var(--color-primary-hover)}
+.cp-btn{display:block;width:100%;padding:8.25px 15px;border:0;cursor:pointer;background:var(--btn-light-bg);color:var(--btn-light-text);border-radius:6px;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-ui);text-align:center;transition:background .15s}
+.cp-btn:hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text)}
 .cp-empty{display:none;padding:36px 18px;margin-bottom:30px;text-align:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px}
 .cp-empty.show{display:block}
 .cp-empty h2{font-size:var(--fs-h4);font-weight:var(--fw-semibold);margin-bottom:4.5px}
