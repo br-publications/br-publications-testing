@@ -5,7 +5,7 @@ document.getElementById('prev').addEventListener('click',function(){show(cur-1);
 document.getElementById('next').addEventListener('click',function(){show(cur+1);});
 sl.forEach(function(s,k){var t=document.createElement('div');t.className='ticks';for(var j=0;j<sl.length;j++){var b=document.createElement('button');b.type='button';b.className='tick'+(j===k?' active':'');b.setAttribute('aria-label','Show book '+(j+1));(function(j){b.addEventListener('click',function(){show(j);});})(j);t.appendChild(b);}s.querySelector('.copy').appendChild(t);});
 function initCarousel(a){var tr=document.getElementById(a[0]),cs=tr.children,dots=document.getElementById(a[1]),pv=document.getElementById(a[2]),nx=document.getElementById(a[3]),pp=document.getElementById(a[4]),playing=!window.matchMedia('(prefers-reduced-motion:reduce)').matches,held=false;
-function step(){return cs[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||20);}
+function step(){return cs[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||15);}
 function per(){return Math.max(1,Math.round(tr.clientWidth/step()));}
 function pages(){return Math.ceil(cs.length/per());}
 function max(){return tr.scrollWidth-tr.clientWidth;}
