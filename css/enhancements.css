@@ -160,11 +160,14 @@
    larger. --ui scales spacing and component sizes. Phones and tablets stay at 1. */
 @media screen and (min-width:1025px){
   :root:root,:root .welcome{
-    --ui:.8;--wrap-scale:.85;
+    --ui:.8;--wrap-scale:1.1;
     --fs-2xs:.6875rem;--fs-xs:.6875rem;--fs-sm:.6875rem;--fs-base:.7813rem;--fs-lg:.8594rem;
     --fs-h6:.7188rem;--fs-h5:.825rem;--fs-h4:.9rem;--fs-h3:1rem;--fs-h2:1.2rem;
     --fs-h1:1.6rem;--fs-h1-lg:1.875rem;--fs-display:2.125rem;
   }
   .nav a,.nav .dropdown a{font-size:var(--fs-base)}
   .pill{font-size:.6875rem}
+  .bp-grid,.cp-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  /* 1050px-based containers (Home, About, Contact); the footer stays 1155px: 990px like the other pages */
+  .hero,:root .welcome,.quick,.conf,.tb,.wrap,.c-intro,.c-cards,.c-wrap{--wrap-scale:.942857}
 }
