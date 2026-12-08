@@ -184,7 +184,7 @@
   .acc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
   .acc-btn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;background:none;border:1px solid currentColor;border-radius:50%;color:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
   .acc-btn::before{content:"+"}
-  .acc-btn[aria-expanded="true"]::before{content:"Â‘2"}
+  .acc-btn[aria-expanded="true"]::before{content:"‘2"}
   .acc-closed{display:none!important}
 } */
 
@@ -207,3 +207,6 @@
 :root[data-theme="dark"] :is(.welcome,.fm-modal-box){--color-info-bg:#416164;--color-info-text:#FFFFFF}
 :root[data-theme="dark"] :is(.fm-user,.fm-decl,.fm-chap:has(input:checked),.fm-corr:has(input:checked),.welcome .domains a:hover),
 :root[data-theme="dark"] :is(.fm-user,.fm-decl,.fm-chap:has(input:checked),.fm-corr:has(input:checked)) *{color:#FFFFFF}
+
+/* ---------- 22. Desktop: keep the phone country code readable ---------- */
+@media (min-width:1025px){.fm-phone select{width:96px}}
