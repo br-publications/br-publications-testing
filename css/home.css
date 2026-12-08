@@ -40,6 +40,7 @@ body{background:var(--palette-ivory)}
 .arrow:hover{background:var(--palette-ivory)}
 .arrow svg{width:calc(13.5px*var(--ui,1));height:calc(13.5px*var(--ui,1))}
 @media (max-width:860px){.slide{grid-template-columns:1fr}.copy{padding-left:calc(15px*var(--ui,1))}.copy h2{font-size:var(--fs-h3)}}
+@media (max-width:860px){.slide .visual{display:none}.slide .desc{max-width:none}}
 /* WELCOME */
 .home :focus-visible{outline-color:var(--color-link)}
 .welcome{--fs-h2:clamp(1.2188rem,1.0875rem + .675vw,1.4062rem);--fs-display:clamp(1.875rem,1.5rem + 1.875vw,2.625rem);--color-accent:var(--palette-teal);--color-info-bg:var(--palette-cyan);--color-info-text:var(--palette-navy);width:min(calc(1050px * var(--wrap-scale)),calc(100% - 24px));margin:0 auto;padding:clamp(calc(.75rem*var(--ui,1)),calc(2.25vw*var(--ui,1)),calc(1.5rem*var(--ui,1))) 0 clamp(calc(1.5rem*var(--ui,1)),calc(3.75vw*var(--ui,1)),calc(3rem*var(--ui,1)))}
