@@ -22,6 +22,9 @@
   --fs-base:clamp(.75rem,.72rem + .15vw,.7969rem);
   --fs-h1:clamp(1.5rem,1.275rem + 1.125vw,1.875rem);
   --fs-h3:clamp(1.0312rem,.96rem + .375vw,1.2188rem);
+  --fs-h6:.75rem;
+  --fs-display:clamp(1.875rem,1.5rem + 1.875vw,2.625rem);
+  --lh-body:1.65;
   --fw-semibold:600; --fw-bold:700; --lh-tight:1.2; --lh-ui:1.4; --ls-heading:-.01em;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -39,12 +42,12 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:10
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--fs-base);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-:where(ul,ol){padding-left:30px}
-:focus-visible{outline:1.5px solid var(--palette-cyan);outline-offset:2.25px;border-radius:4.5px}
+:where(ul,ol){padding-left:calc(30px*var(--ui,1))}
+:focus-visible{outline:1.5px solid var(--palette-cyan);outline-offset:2.25px;border-radius:calc(4.5px*var(--ui,1))}
 
 /* BUTTON VARIANTS (opt-in classes; existing buttons are not affected) */
 .btn-light-bg,.btn-blue-secondary,.btn-blue-outline{
-  display:inline-flex;align-items:center;justify-content:center;gap:7.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:calc(7.5px*var(--ui,1));
   border:1px solid transparent;cursor:pointer;text-decoration:none;
   transition:background-color .15s,color .15s,border-color .15s;
 }

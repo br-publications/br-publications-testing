@@ -47,7 +47,7 @@
   --fs-sm: 0.6562rem;                                        /* 10.5px small text, labels, buttons, inputs, nav, tables */
   --fs-base: clamp(0.75rem, 0.72rem + 0.15vw, 0.7969rem);    /* 12-12.75px body */
   --fs-lg: clamp(0.8438rem, 0.8025rem + 0.225vw, 0.9375rem); /* 13.5-15px lead text */
-  --fs-h6: 0.75rem;                                          /* 12px */
+  --fs-h6: 0.6562rem;                                          /* 12px */
   --fs-h5: 0.8438rem;                                        /* 13.5px card titles */
   --fs-h4: clamp(0.9375rem, 0.9rem + 0.225vw, 1.0312rem);    /* 15-16.5px */
   --fs-h3: clamp(1.0312rem, 0.96rem + 0.375vw, 1.2188rem);   /* 16.5-19.5px */

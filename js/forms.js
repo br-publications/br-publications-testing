@@ -57,6 +57,8 @@
     });
   }
 
+  window.addEventListener('hashchange', closeModal);
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-form]');
     if (!t) return;
