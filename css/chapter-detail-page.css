@@ -55,7 +55,8 @@ main.chd-page{max-width:none;padding:0;background:var(--palette-ivory);--color-b
 .chd-chap{display:grid;grid-template-columns:1fr;gap:calc(12px*var(--ui,1));padding:calc(15px*var(--ui,1));background:var(--color-bg);border:1px solid var(--color-border);border-radius:calc(9px*var(--ui,1));transition:border-color .15s,box-shadow .15s}
 .chd-chap:hover{border-color:var(--color-link);box-shadow:0 7.5px 18px color-mix(in srgb,var(--palette-navy) 10%,transparent)}
 .chd-chap.active{border:1.5px solid var(--color-link);padding:calc(14.25px*var(--ui,1));box-shadow:0 7.5px 18px color-mix(in srgb,var(--palette-navy) 10%,transparent)}
-@media (min-width:720px){.chd-chap{grid-template-columns:minmax(0,1fr) calc(135px*var(--ui,1))}.chd-chap-act{padding-left:calc(15px*var(--ui,1));border-left:1px solid var(--color-border)}}
+@media (min-width:720px){.chd-chap{grid-template-columns:minmax(0,1fr) calc(165px*var(--ui,1))}.chd-chap-act{padding-left:calc(15px*var(--ui,1));border-left:1px solid var(--color-border)}}
+.chd-chap-act .chd-btn{white-space:nowrap}
 .chd-chap-top{display:flex;flex-wrap:wrap;gap:calc(6px*var(--ui,1));align-items:center;margin-bottom:calc(6px*var(--ui,1))}
 .chd-chap-no{display:inline-grid;place-items:center;min-width:calc(24px*var(--ui,1));height:calc(21px*var(--ui,1));padding:0 calc(7.5px*var(--ui,1));border-radius:999px;background:var(--color-info-bg);color:var(--color-info-text);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
 .chd-chap-now{padding:1.5px calc(9px*var(--ui,1));border-radius:999px;background:var(--palette-navy);color:var(--palette-ivory);font-size:var(--fs-xs);font-weight:var(--fw-semibold);line-height:var(--lh-ui)}

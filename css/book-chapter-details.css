@@ -106,7 +106,8 @@ dialog.cd-dialog::backdrop{background:color-mix(in srgb,var(--palette-navy) 55%,
 .cd-frow{display:flex;flex-wrap:wrap;gap:calc(7.5px*var(--ui,1)) calc(12px*var(--ui,1));align-items:center;justify-content:space-between;padding:calc(10.5px*var(--ui,1)) calc(15px*var(--ui,1));background:var(--color-bg);border:1px solid var(--color-border);border-radius:calc(9px*var(--ui,1))}
 .cd-frow strong{font-family:var(--font-heading);font-size:var(--fs-sm);font-weight:var(--fw-semibold)}
 .cd-chap{display:grid;grid-template-columns:1fr;gap:calc(12px*var(--ui,1));padding:calc(15px*var(--ui,1));background:var(--color-bg);border:1px solid var(--color-border);border-radius:calc(9px*var(--ui,1))}
-@media (min-width:720px){.cd-chap{grid-template-columns:minmax(0,1fr) calc(135px*var(--ui,1))}.cd-chap-act{padding-left:calc(15px*var(--ui,1));border-left:1px solid var(--color-border)}}
+@media (min-width:720px){.cd-chap{grid-template-columns:minmax(0,1fr) calc(165px*var(--ui,1))}.cd-chap-act{padding-left:calc(15px*var(--ui,1));border-left:1px solid var(--color-border)}}
+.cd-chap-act .cd-btn{white-space:nowrap}
 .cd-chap-no{display:inline-grid;place-items:center;min-width:calc(24px*var(--ui,1));height:calc(21px*var(--ui,1));padding:0 calc(7.5px*var(--ui,1));margin-bottom:calc(6px*var(--ui,1));border-radius:999px;background:var(--color-info-bg);color:var(--color-info-text);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
 .cd-chap h4{margin:0 0 calc(4.5px*var(--ui,1));font-family:var(--font-heading);font-size:var(--fs-base);font-weight:var(--fw-semibold);line-height:var(--lh-heading)}
 .cd-chap h4 a{color:var(--color-link)}

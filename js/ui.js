@@ -160,11 +160,50 @@
     window.addEventListener('hashchange', function () { if (bar.classList.contains('open')) close(false); });
   }
 
+  /* ---------- Collapsible sections (shown as such on phones only, by CSS) ---------- */
+  function initAccordion(main) {
+    var first = true;
+    main.querySelectorAll('.rn-section, .ag-section, .chd-section').forEach(function (sec) {
+      if (/-(submit|stats)/.test(sec.id + ' ' + sec.className)) return;
+      var h = sec.querySelector('h2');
+      if (!h) return;
+      var head = /head/.test(h.parentElement.className) ? h.parentElement : h;
+      while (!head.nextElementSibling && head.parentElement !== sec) head = head.parentElement;
+      var body = [];
+      for (var n = head.nextElementSibling; n; n = n.nextElementSibling) body.push(n);
+      if (!body.length) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'acc-btn';
+      btn.setAttribute('aria-label', 'Show or hide ' + h.textContent.trim());
+      h.classList.add('acc-h');
+      h.appendChild(btn);
+      function set(open) {
+        btn.setAttribute('aria-expanded', String(open));
+        body.forEach(function (el) { el.classList.toggle('acc-closed', !open); });
+      }
+      set(first);
+      first = false;
+      h.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+      sec.accOpen = function () { set(true); };
+      sec.addEventListener('input', sec.accOpen);
+    });
+  }
+  // Jump links open their section first
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"], [data-target], [data-skip]');
+    if (!a) return;
+    var id = (a.getAttribute('data-target') || a.getAttribute('href') || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    if (el && el.accOpen) el.accOpen();
+  }, true);
+
   /* ---------- Page loaded hook (fired by router.js) ---------- */
   window.addEventListener('page:loaded', function (e) {
     var main = document.getElementById('pg-' + e.detail);
     if (!main) return;
     initSticky(main);
+    initAccordion(main);
     initDrawer(main, { bar: '.bp-bar', count: '#bp-count', prefix: 'bp', btn: 'bp-btn' });
     initDrawer(main, { bar: '.cp-bar', count: '#cp-count', prefix: 'cp', btn: 'cp-btn' });
   });

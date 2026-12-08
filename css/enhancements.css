@@ -171,3 +171,19 @@
   /* 1050px-based containers (Home, About, Contact); the footer stays 1155px: 990px like the other pages */
   .hero,:root .welcome,.quick,.conf,.tb,.wrap,.c-intro,.c-cards,.c-wrap{--wrap-scale:.942857}
 }
+
+/* ---------- 17. Social icons without a real address stay hidden ---------- */
+/* .ft-social a[href="#"]{display:none} */
+
+/* ---------- 18. Chapter list filter bar: no stretched search row ---------- */
+@media (min-width:641px){.cp-bar.stack .cp-search{flex:none}}
+
+/* ---------- 19. Collapsible sections on phones ---------- */
+.acc-btn{display:none}
+/* @media screen and (max-width:640px){
+  .acc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+  .acc-btn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;background:none;border:1px solid currentColor;border-radius:50%;color:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+  .acc-btn::before{content:"+"}
+  .acc-btn[aria-expanded="true"]::before{content:"2"}
+  .acc-closed{display:none!important}
+} */

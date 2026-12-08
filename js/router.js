@@ -77,6 +77,7 @@
 
   function scrollToSub(sub) {
     var target = sub && document.getElementById(sub);
+    if (target && target.accOpen) target.accOpen();
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
