@@ -57,6 +57,8 @@
     });
   }
 
+  window.addEventListener('hashchange', closeModal);
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-form]');
     if (!t) return;
@@ -162,7 +164,7 @@ function reviewHTML(){
     if(s.repeat){
       if(!st.co.length)return;
       h+='<section class="fm-rv-sec"><div class="fm-rv-top"><h3>Co-authors ('+st.co.length+')</h3><button type="button" class="fm-btn ghost sm" data-goto="'+i+'">Edit</button></div>';
-      st.co.forEach(function(id,j){h+='<div style="margin-bottom:'+(j<st.co.length-1?'20px':'0')+'"><h3 style="display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:var(--fs-base)">Co-author '+(j+1)+(st.corr===id?'<span class="fm-badge">Corresponding</span>':'')+'</h3>'+dlHTML(s.repeat,'co'+id+'.')+'</div>'});
+      st.co.forEach(function(id,j){h+='<div style="margin-bottom:'+(j<st.co.length-1?'15px':'0')+'"><h3 style="display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:var(--fs-base)">Co-author '+(j+1)+(st.corr===id?'<span class="fm-badge">Corresponding</span>':'')+'</h3>'+dlHTML(s.repeat,'co'+id+'.')+'</div>'});
       h+='</section>';return;
     }
     h+='<section class="fm-rv-sec"><div class="fm-rv-top"><h3>'+esc(s.title)+(S.corresponding&&i===0&&st.corr==='main'?'<span class="fm-badge">Corresponding</span>':'')+'</h3><button type="button" class="fm-btn ghost sm" data-goto="'+i+'">Edit</button></div>'+dlHTML(s.fields,'')+'</section>';
@@ -262,7 +264,7 @@ form.addEventListener('change',function(e){
     $('[data-sum="'+k+'"]').textContent=selSum(a);
     if(st.err[k]){delete st.err[k];paint();}return;
   }
-  if(t.hasAttribute('data-corr')){var id=t.getAttribute('data-corr');if(id==='main'&&!t.checked){t.checked=true;return;}st.corr=t.checked?id:'main';render();return;}
+  if(t.hasAttribute('data-corr')){var id=t.getAttribute('data-corr');if(id==='main'&&!t.checked){t.checked=true;return;}st.corr=t.checked&&id!=='main'?Number(id):'main';render();return;}
   if(t.id==='fm-decl'){st.decl=t.checked;$('#fm-submit').disabled=!st.decl;return;}
   var k2=t.getAttribute('data-k');if(!k2)return;var m=fmap[k2];if(!m)return;
   if(t.type==='file'){

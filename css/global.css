@@ -1,6 +1,7 @@
+@import url("../color.css");
 /* LAYER 1: PALETTE */
 :root{
-  --palette-ivory:#FFFFF0; --palette-warm:#EAE6DE; --palette-warm-border:#D6D0C4;
+  --palette-ivory:#FFFFFF; --palette-warm:#F5F6F7; --palette-warm-border:#D6D0C4;
   --palette-navy:#0A2540; --palette-navy-muted:#5B6B7F; --palette-coral:#EF8557;
   --palette-editorial:#226192; --palette-cyan:#A7EBF2; --palette-teal:#54ACBF;
   --palette-night-900:#011C40; --palette-night-700:#023859; --palette-night-500:#1D4468; --palette-night-muted:#A9B8C9;
@@ -17,10 +18,13 @@
   --header-ring:var(--palette-cyan); --header-hover:var(--palette-cyan);
   --font-heading:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --font-body:"Open Sans","Helvetica Neue",Verdana,sans-serif;
-  --fs-xs:.8125rem; --fs-sm:.875rem;
-  --fs-base:clamp(1rem,.96rem + .2vw,1.0625rem);
-  --fs-h1:clamp(2rem,1.7rem + 1.5vw,2.5rem);
-  --fs-h3:clamp(1.375rem,1.28rem + .5vw,1.625rem);
+  --fs-xs:.6094rem; --fs-sm:.6562rem;
+  --fs-base:clamp(.75rem,.72rem + .15vw,.7969rem);
+  --fs-h1:clamp(1.5rem,1.275rem + 1.125vw,1.875rem);
+  --fs-h3:clamp(1.0312rem,.96rem + .375vw,1.2188rem);
+  --fs-h6:.75rem;
+  --fs-display:clamp(1.875rem,1.5rem + 1.875vw,2.625rem);
+  --lh-body:1.65;
   --fw-semibold:600; --fw-bold:700; --lh-tight:1.2; --lh-ui:1.4; --ls-heading:-.01em;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -34,8 +38,25 @@
   --color-bg:var(--palette-night-900); --color-surface:var(--palette-night-700); --color-border:var(--palette-night-500);
   --color-text:var(--palette-ivory); --color-text-muted:var(--palette-night-muted);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;zoom:.75}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--fs-base);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--palette-cyan);outline-offset:3px;border-radius:6px}
+:where(ul,ol){padding-left:calc(30px*var(--ui,1))}
+:focus-visible{outline:1.5px solid var(--palette-cyan);outline-offset:2.25px;border-radius:calc(4.5px*var(--ui,1))}
+
+/* BUTTON VARIANTS (opt-in classes; existing buttons are not affected) */
+.btn-light-bg,.btn-blue-secondary,.btn-blue-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:calc(7.5px*var(--ui,1));
+  border:1px solid transparent;cursor:pointer;text-decoration:none;
+  transition:background-color .15s,color .15s,border-color .15s;
+}
+/* Button 1: light background */
+.btn-light-bg{background:var(--btn-light-bg);color:var(--btn-light-text);border-color:var(--btn-light-bg)}
+.btn-light-bg:hover{background:var(--btn-light-hover-bg);color:var(--btn-light-hover-text);border-color:var(--btn-light-hover-bg)}
+/* Button 2: secondary on blue background */
+.btn-blue-secondary{background:var(--btn-blue-secondary-bg);color:var(--btn-blue-secondary-text);border-color:var(--btn-blue-secondary-border)}
+.btn-blue-secondary:hover{background:var(--btn-blue-secondary-hover-bg);border-color:var(--btn-blue-secondary-hover-border)}
+/* Button 3: outline on blue background */
+.btn-blue-outline{background:var(--btn-blue-outline-bg);color:var(--btn-blue-outline-text);border-color:var(--btn-blue-outline-border)}
+.btn-blue-outline:hover{border-color:var(--btn-blue-outline-hover-border)}

@@ -3,10 +3,6 @@
     home:    document.getElementById('pg-home'),
     about:   document.getElementById('pg-about'),
     contact: document.getElementById('pg-contact'),
-    ipr:     document.getElementById('pg-ipr'),
-    'web-app':    document.getElementById('pg-web-app'),
-    'mobile-app': document.getElementById('pg-mobile-app'),
-    internship:  document.getElementById('pg-internship'),
     'book-guidelines': document.getElementById('pg-book-guidelines'),
     books:       document.getElementById('pg-books'),
     'book-details': document.getElementById('pg-book-details'),
@@ -22,10 +18,6 @@
     home:    'ResNova Academic Press',
     about:   'About Us – ResNova Academic Press',
     contact: 'Contact Us – ResNova Academic Press',
-    ipr:     'Intellectual Property Rights (IPR) Services – ResNova Academic Press',
-    'web-app':    'Web Application Development – ResNova Academic Press',
-    'mobile-app': 'Mobile Application Development – ResNova Academic Press',
-    internship:  'Student Internship Program – ResNova Academic Press',
     'book-guidelines': 'Book Author Guidelines – ResNova Academic Press',
     books:       'Our Books – ResNova Academic Press',
     'book-details': 'Book Details – ResNova Academic Press',
@@ -39,10 +31,6 @@
 
   // Pages loaded on demand from userPages/
   var remote = {
-    ipr: 'userPages/ipr.html',
-    'web-app': 'userPages/web-app-development.html',
-    'mobile-app': 'userPages/mobile-app-development.html',
-    internship: 'userPages/student-internship-program.html',
     'book-guidelines': 'userPages/textbook-author-guidelines.html',
     books: 'userPages/books-list.html',
     'book-details': 'userPages/book-details.html',
@@ -65,6 +53,7 @@
     var el = pages[name];
     if (!remote[name] || el.dataset.loaded) return Promise.resolve();
     if (!loading[name]) {
+      el.innerHTML = '<div class="skel-page" role="status" aria-label="Loading page"><i class="s-h"></i><i class="s-p"></i><i class="s-p short"></i><i class="s-card"></i><i class="s-card"></i></div>';
       var get = function (bust) {
         return fetch(remote[name] + (bust ? '?v=' + Date.now() : ''), { cache: 'no-store' })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
@@ -75,6 +64,7 @@
         .then(function (html) {
           if (!complete(html)) throw new Error('incomplete response');
           el.innerHTML = html.slice(0, html.indexOf('<!-- end -->')); el.dataset.loaded = '1';
+          window.dispatchEvent(new CustomEvent('page:loaded', { detail: name }));
         })
         .catch(function (err) {
           loading[name] = null;
@@ -87,6 +77,7 @@
 
   function scrollToSub(sub) {
     var target = sub && document.getElementById(sub);
+    if (target && target.accOpen) target.accOpen();
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
@@ -119,19 +110,6 @@
       if (lastName === name) scrollToSub(route.sub);
     });
   }
-
-  // FAQ accordions inside loaded pages (wad-/mad-)
-  document.addEventListener('click', function (e) {
-    var q = e.target.closest('.wad-faq-q, .mad-faq-q');
-    if (!q) return;
-    var item = q.closest('.wad-faq-item, .mad-faq-item');
-    var open = !item.classList.contains('open');
-    item.parentNode.querySelectorAll('.open').forEach(function (i) {
-      i.classList.remove('open');
-      var b = i.querySelector('[aria-expanded]'); if (b) b.setAttribute('aria-expanded', 'false');
-    });
-    if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
-  });
 
   // Book search on the books page
   document.addEventListener('input', function (e) {

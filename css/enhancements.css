@@ -1,0 +1,212 @@
+/* ============================================================
+   enhancements.css: cross-cutting responsive, accessibility and
+   theme rules. Loaded LAST so it can refine page stylesheets.
+   No colours of the default (light) theme are changed here.
+   ============================================================ */
+
+/* ---------- 1. Large screens: scale containers and text ---------- */
+:root{--wrap-scale:1}
+
+
+
+/* ---------- 2. Inputs: 16px on touch phones (stops iOS zoom-on-focus) ---------- */
+@media (max-width:860px) and (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea{font-size:16px!important}
+}
+
+/* ---------- 3. Touch targets: bigger hit areas, same look ---------- */
+@media (pointer:coarse){
+  .arrow,.tb-ctrl,.fm-file-x,.ft-social a{position:relative}
+  .arrow::after,.tb-ctrl::after,.ft-social a::after{content:"";position:absolute;inset:calc(-8px*var(--ui,1))}
+  .fm-file-x::after{content:"";position:absolute;inset:calc(-10px*var(--ui,1))}
+  .fm-modal-x::after{content:"";position:absolute;inset:calc(-9px*var(--ui,1))}
+  .tick::after{content:"";position:absolute;inset:0 calc(-16px*var(--ui,1))}
+  .tb-dot::before{inset:calc(-18px*var(--ui,1)) calc(-4px*var(--ui,1))}
+  .bp-pag button,.cp-pag button,.cp-chip,.chd-btn.sm,.cd-btn.sm,.fm-btn.sm,.ap-link,.cd-field select,.bd-field select,.chd-field select{min-height:calc(40px*var(--ui,1))}
+  .bd-copy,.cd-copy,.bd-amount,.cd-amount{min-height:calc(36px*var(--ui,1));display:inline-flex;align-items:center}
+  input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select{min-height:calc(40px*var(--ui,1))}
+}
+
+/* ---------- 4. Reduced data / motion ---------- */
+@media (prefers-reduced-data:reduce){
+  .skeleton,.skel-page *,img{animation:none!important}
+  .slide{animation:none}
+  .tb-book,.book{filter:none}
+}
+
+/* ---------- 5. Skeleton loaders ---------- */
+@keyframes skShimmer{from{background-position:140% 0}to{background-position:-140% 0}}
+.skel-page{width:min(calc(900px * var(--wrap-scale)),calc(100% - 24px));margin:clamp(calc(30px*var(--ui,1)),calc(4.5vw*var(--ui,1)),calc(54px*var(--ui,1))) auto;display:grid;gap:calc(15px*var(--ui,1))}
+.skel-page i{display:block;border-radius:calc(9px*var(--ui,1));background:linear-gradient(90deg,var(--color-surface) 25%,var(--color-border) 37%,var(--color-surface) 63%);background-size:300% 100%;animation:skShimmer 1.4s ease infinite}
+.skel-page .s-h{height:calc(30px*var(--ui,1));width:55%}
+.skel-page .s-p{height:calc(14px*var(--ui,1))}
+.skel-page .s-p.short{width:70%}
+.skel-page .s-card{height:calc(140px*var(--ui,1));border-radius:calc(12px*var(--ui,1))}
+.bp-cover img,.bd-cover img,.cd-cover img,.chd-cover img{background:linear-gradient(90deg,var(--color-surface) 25%,var(--color-border) 37%,var(--color-surface) 63%);background-size:300% 100%;animation:skShimmer 1.4s ease 3}
+@media (prefers-reduced-motion:reduce){.skel-page i,.bp-cover img,.bd-cover img,.cd-cover img,.chd-cover img{animation:none}}
+
+/* ---------- 6. Sticky "Submit manuscript" bar (guidelines pages, phones/tablets) ---------- */
+.sticky-cta{display:none}
+@media (max-width:860px){
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:calc(9px*var(--ui,1)) calc(12px*var(--ui,1)) calc(calc(9px*var(--ui,1)) + env(safe-area-inset-bottom,0px));background:var(--color-bg);border-top:1px solid var(--color-border);box-shadow:0 -6px 18px rgba(1,28,64,.12);transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+  .sticky-cta.show{transform:none;visibility:visible}
+  .sticky-cta a{display:block;width:100%;text-align:center}
+  body.has-sticky-cta .fab{bottom:calc(calc(72px*var(--ui,1)) + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
+/* ---------- 7. Guideline tables become stacked cards on phones ---------- */
+@media (max-width:640px){
+  .ag-table-wrap,.rn-table-wrap{overflow:visible}
+  .ag-table thead,.rn-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ag-table,.ag-table tbody,.ag-table tr,.ag-table th,.ag-table td,
+  .rn-table,.rn-table tbody,.rn-table tr,.rn-table th,.rn-table td{display:block;width:100%}
+  .ag-table tbody tr,.rn-table tbody tr{padding:calc(10.5px*var(--ui,1)) calc(15px*var(--ui,1));border-bottom:1px solid var(--color-border)}
+  .ag-table tbody tr:last-child,.rn-table tbody tr:last-child{border-bottom:0}
+  .ag-table tbody th,.rn-table tbody th{padding:0 0 calc(3px*var(--ui,1));border:0;width:100%;font-family:var(--font-heading)}
+  .ag-table td,.rn-table td{padding:0;border:0}
+  .ag-table tbody tr:last-child th,.ag-table tbody tr:last-child td,
+  .rn-table tbody tr:last-child th,.rn-table tbody tr:last-child td{border-bottom:0}
+}
+
+/* ---------- 8. Search / filter drawer for the book lists (phones) ---------- */
+.lf-toggle,.lf-head,.lf-foot,.lf-scrim{display:none}
+@media (max-width:640px){
+  .lf-toggle{display:flex;align-items:center;justify-content:space-between;gap:calc(9px*var(--ui,1));width:100%;margin-bottom:calc(12px*var(--ui,1));padding:calc(10.5px*var(--ui,1)) calc(15px*var(--ui,1));background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border);border-radius:calc(12px*var(--ui,1));font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);cursor:pointer;text-align:left}
+  .lf-toggle svg{flex:none;width:calc(16px*var(--ui,1));height:calc(16px*var(--ui,1));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lf-toggle .lf-label{display:inline-flex;align-items:center;gap:calc(7.5px*var(--ui,1))}
+  .lf-toggle .lf-count{font-weight:var(--fw-regular);color:var(--color-text-muted)}
+  .lf-scrim{display:block;position:fixed;inset:0;z-index:1150;background:rgba(1,28,64,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .lf-scrim.show{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+  .lf-sheet{position:fixed!important;left:0;right:0;bottom:0;z-index:1200;max-height:85vh;max-height:85dvh;overflow-y:auto;margin:0!important;border-radius:calc(15px*var(--ui,1)) calc(15px*var(--ui,1)) 0 0!important;border-bottom:0!important;padding:0 calc(15px*var(--ui,1)) calc(15px*var(--ui,1))!important;transform:translateY(105%);visibility:hidden;transition:transform .22s ease,visibility .22s;background:var(--color-bg)!important}
+  .lf-sheet.open{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
+  .lf-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;margin:0 calc(-15px*var(--ui,1)) calc(6px*var(--ui,1));padding:calc(12px*var(--ui,1)) calc(15px*var(--ui,1));background:var(--color-bg);border-bottom:1px solid var(--color-border)}
+  .lf-head strong{font-family:var(--font-heading);font-size:var(--fs-base)}
+  .lf-close{display:grid;place-items:center;width:calc(36px*var(--ui,1));height:calc(36px*var(--ui,1));padding:0;background:none;border:1px solid var(--color-border);border-radius:50%;color:var(--color-text);cursor:pointer}
+  .lf-close svg{width:calc(15px*var(--ui,1));height:calc(15px*var(--ui,1));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .lf-foot{display:block;margin-top:calc(12px*var(--ui,1))}
+  .lf-foot .lf-apply{width:100%}
+  .lf-sheet .bp-search,.lf-sheet .cp-search{flex:1 1 100%}
+  .lf-sheet .bp-search input,.lf-sheet .cp-search input{min-height:calc(40px*var(--ui,1))}
+  .lf-sheet .bp-count,.lf-sheet .cp-count{display:none}
+  body.lf-lock{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.lf-sheet,.lf-scrim{transition:none}}
+
+/* ---------- 9. Popups must never exceed the viewport ---------- */
+.cd-pop,.bd-pop{max-width:calc(100vw - calc(24px*var(--ui,1)))}
+
+/* ---------- 10. Dark theme (opt-in through the header toggle; default stays light) ---------- */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --palette-warm:var(--palette-night-700);
+  --palette-warm-border:var(--palette-night-500);
+}
+:root[data-theme="dark"] body{background:var(--palette-night-900);color:var(--palette-ivory)}
+:root[data-theme="dark"] main.page{
+  --color-bg:var(--palette-night-900);--color-surface:var(--palette-night-700);--color-border:var(--palette-night-500);
+  --color-text:var(--palette-ivory);--color-text-muted:var(--palette-night-muted);--color-link:var(--palette-teal);--color-link-hover:var(--palette-cyan);
+  background:var(--palette-night-900);color:var(--palette-ivory)}
+:root[data-theme="dark"] :is(.card,.c-card,.qa-card,.conf-card,.tb-card,.fm-card,.fm-panel,.hero,.quick){background-color:var(--palette-night-700)}
+:root[data-theme="dark"] :is(.field input,.field textarea,.field select,.fm-field input,.fm-field select,.fm-field textarea,.bp-search input,.cp-search input,.cd-toc-search input,.chd-toc-search input){background-color:var(--palette-night-900);color:var(--palette-ivory)}
+:root[data-theme="dark"] .fm-modal-box{
+  --color-bg:var(--palette-night-900);--color-surface:var(--palette-night-700);--color-border:var(--palette-night-500);
+  --color-text:var(--palette-ivory);--color-text-muted:var(--palette-night-muted);--color-link:var(--palette-teal);
+  background:var(--palette-night-900);color:var(--palette-ivory)}
+:root[data-theme="dark"] .fm-modal-x{background:var(--palette-night-700);color:var(--palette-ivory);border-color:var(--palette-ivory)}
+:root[data-theme="dark"] .lf-sheet{background:var(--palette-night-900)!important}
+:root[data-theme="dark"] .sticky-cta{background:var(--palette-night-900);border-top-color:var(--palette-night-500)}
+:root[data-theme="dark"] .ft{background:var(--palette-night-700)}
+
+/* ---------- 11. Form modal keeps the site header visible ---------- */
+.fm-modal{top:var(--header-h,0px)}
+
+/* ---------- 12. Print ---------- */
+@media print{
+  .site-header,.fab,.skip-link,.fm-modal,.sticky-cta,.lf-toggle,.lf-scrim,.ap-top,.controls,.ticks,.tb-ctrls,.tb-dots,.ft-social,.cp-pag,.bp-pag{display:none!important}
+  html{font-size:100%!important}
+  body{background:#fff!important;color:#000!important;min-height:0!important}
+  main.page{max-width:none!important;padding:0!important;background:#fff!important;color:#000!important}
+  main[hidden]{display:none!important}
+  *{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  a{color:inherit!important;text-decoration:underline}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;word-break:break-all}
+  .bp-card,.cp-card,.cd-chap,.chd-chap,.ap-panel,.rn-card,.ag-card,.ap-pub,tr{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  .ft{border:0!important;background:#fff!important;color:#000!important}
+}
+
+/* ---------- 13. Overflow / legibility fixes ---------- */
+.c-cards{grid-template-columns:repeat(auto-fit,minmax(min(calc(195px*var(--ui,1)),100%),1fr))}
+.c-card,.c-card>div{min-width:0}
+.c-card .val,.c-card .sub,.c-card h2{overflow-wrap:anywhere}
+.ap-orcid i{font-size:.625rem}
+
+/* ---------- 14. Lists: compact pagination on small phones ---------- */
+@media (max-width:480px){
+  .bp-pag button:first-child,.bp-pag button:last-child,.cp-pag button:first-child,.cp-pag button:last-child{display:none}
+  .bp-grid,.cp-grid{gap:calc(12px*var(--ui,1))}
+}
+
+/* ---------- 15. Chapter search rows wrap on very narrow phones ---------- */
+@media (max-width:380px){
+  .chd-toc-search,.cd-toc-search{flex-wrap:wrap}
+  .chd-toc-search input,.cd-toc-search input{flex:1 1 100%}
+  .chd-toc-search .chd-btn,.cd-toc-search .cd-btn{flex:1 1 100%}
+}
+
+/* ---------- 16. Compact desktop scale ----------
+   Desktop at 100% zoom matches the previous 80% zoom look; text is kept a little
+   larger. --ui scales spacing and component sizes. Phones and tablets stay at 1. */
+@media screen and (min-width:1025px){
+  :root:root,:root .welcome{
+    --ui:.8;--wrap-scale:1.1;
+    --fs-2xs:.6875rem;--fs-xs:.6875rem;--fs-sm:.6875rem;--fs-base:.7813rem;--fs-lg:.8594rem;
+    --fs-h6:.7188rem;--fs-h5:.825rem;--fs-h4:.9rem;--fs-h3:1rem;--fs-h2:1.2rem;
+    --fs-h1:1.6rem;--fs-h1-lg:1.875rem;--fs-display:2.125rem;
+  }
+  .nav a,.nav .dropdown a{font-size:var(--fs-base)}
+  .pill{font-size:.6875rem}
+  .bp-grid,.cp-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  /* 1050px-based containers (Home, About, Contact); the footer stays 1155px: 990px like the other pages */
+  .hero,:root .welcome,.quick,.conf,.tb,.wrap,.c-intro,.c-cards,.c-wrap{--wrap-scale:.942857}
+}
+
+/* ---------- 17. Social icons without a real address stay hidden ---------- */
+/* .ft-social a[href="#"]{display:none} */
+
+/* ---------- 18. Chapter list filter bar: no stretched search row ---------- */
+@media (min-width:641px){.cp-bar.stack .cp-search{flex:none}}
+
+/* ---------- 19. Collapsible sections on phones ---------- */
+.acc-btn{display:none}
+/* @media screen and (max-width:640px){
+  .acc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+  .acc-btn{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;background:none;border:1px solid currentColor;border-radius:50%;color:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+  .acc-btn::before{content:"+"}
+  .acc-btn[aria-expanded="true"]::before{content:"‘2"}
+  .acc-closed{display:none!important}
+} */
+
+/* ---------- 20. Dark theme palette: slate navy ----------
+   Every rule here is scoped to the dark theme; the light theme is untouched. */
+:root[data-theme="dark"]{
+  --palette-night-900:#0D1521;--palette-night-700:#131E2E;--palette-night-500:#2A3B54;--palette-night-muted:#9FB0C5;
+  --palette-teal:#7CC4D4;
+  --color-text:#E6EDF5;--header-bg:#1B2A3F;--header-text:#E6EDF5;
+  --btn-light-bg:#3B74C4;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] main.page,
+:root[data-theme="dark"] .fm-modal-box{--color-text:#E6EDF5;--btn-light-bg:#3B74C4;color:#E6EDF5}
+:root[data-theme="dark"] :is(.split-lead,.flag,.cta,.rn-panel,.ag-panel,.c-side,.cd-price.featured,.bd-price.featured,.conf-date,.welcome .lead,.rn-table thead th,.ag-table thead th){background-color:#1B2A3F}
+:root[data-theme="dark"] .ft{background:#1B2A3F}
+
+/* ---------- 21. Dark theme: calmer info highlight (light theme keeps cyan) ---------- */
+:root[data-theme="dark"],
+:root[data-theme="dark"] :is(.welcome,.fm-modal-box){--color-info-bg:#416164;--color-info-text:#FFFFFF}
+:root[data-theme="dark"] :is(.fm-user,.fm-decl,.fm-chap:has(input:checked),.fm-corr:has(input:checked),.welcome .domains a:hover),
+:root[data-theme="dark"] :is(.fm-user,.fm-decl,.fm-chap:has(input:checked),.fm-corr:has(input:checked)) *{color:#FFFFFF}
+
+/* ---------- 22. Desktop: keep the phone country code readable ---------- */
+@media (min-width:1025px){.fm-phone select{width:96px}}
