@@ -187,3 +187,23 @@
   .acc-btn[aria-expanded="true"]::before{content:"2"}
   .acc-closed{display:none!important}
 } */
+
+/* ---------- 20. Dark theme palette: slate navy ----------
+   Every rule here is scoped to the dark theme; the light theme is untouched. */
+:root[data-theme="dark"]{
+  --palette-night-900:#0D1521;--palette-night-700:#131E2E;--palette-night-500:#2A3B54;--palette-night-muted:#9FB0C5;
+  --palette-teal:#7CC4D4;
+  --color-text:#E6EDF5;--header-bg:#1B2A3F;--header-text:#E6EDF5;
+  --btn-light-bg:#3B74C4;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] main.page,
+:root[data-theme="dark"] .fm-modal-box{--color-text:#E6EDF5;--btn-light-bg:#3B74C4;color:#E6EDF5}
+:root[data-theme="dark"] :is(.split-lead,.flag,.cta,.rn-panel,.ag-panel,.c-side,.cd-price.featured,.bd-price.featured,.conf-date,.welcome .lead,.rn-table thead th,.ag-table thead th){background-color:#1B2A3F}
+:root[data-theme="dark"] .ft{background:#1B2A3F}
+
+/* ---------- 21. Dark theme: calmer info highlight (light theme keeps cyan) ---------- */
+:root[data-theme="dark"],
+:root[data-theme="dark"] :is(.welcome,.fm-modal-box){--color-info-bg:#416164;--color-info-text:#FFFFFF}
+:root[data-theme="dark"] :is(.fm-user,.fm-decl,.fm-chap:has(input:checked),.fm-corr:has(input:checked),.welcome .domains a:hover),
+:root[data-theme="dark"] :is(.fm-user,.fm-decl,.fm-chap:has(input:checked),.fm-corr:has(input:checked)) *{color:#FFFFFF}
